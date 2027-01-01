@@ -6,47 +6,98 @@
 </head>
 
 <body>
-<div id=Wrapper>
-	<div id="Employ" class="inner">
-		<input type=radio id=Parents1 required name="Parents"><label>usual</label>
-		<input type=radio id=Parents2 required name="Parents"><label>pretentiious</label>
-		<input type=radio id=Parents3 required name="Parents"><label>usual</label>
+<div class=wrapper>
+<form>
+    <!-- Parents / Paternal Status -->
+    <div class="form-section">
+        <h3>Parental status</h3>
+        <div id="Employ" class="inner radio-group" id=innerEmploy>
+            <input type=radio id=Parents1 class="parent" required name="Parents" value="usual"><label>usual</label>
+            <input type=radio id=Parents2 class="parent" required name="Parents" value="pretentious"><label>pretentious</label>
+            <input type=radio id=Parents3 class="parent" required name="Parents" value="great_pret"><label>great_pret</label>
+        </div>
+    </div>
 
-		<input type=radio id=HasNurs1 required name="Has nursety"><label>proper</label>
-		<input type=radio id=HasNurs2 required name="Has nursety"><label>less_proper</label>
-		<input type=radio id=HasNurs3 required name="Has nursety"><label>improper</label>
-		<input type=radio id=HasNurs4 required name="Has nursety"><label>critical</label>
-		<input type=radio id=HasNurs5 required name="Has nursety"><label>very_crit</label>
-	</div>
-	<div id="StructureFinance" class="inner">
-		<div id="Structure">
-			<input type=radio id=Form1 required name="form"><label>complete</label>
-			<input type=radio id=Form2 required name="form"><label>completed</label>
-			<input type=radio id=form3 required name="form"><label>incomplete</label>
-			<input type=radio id=form4 required name="form"><label>foster</label>
+    <!-- has_nurs / Nursery School -->
+    <div class="form-section">
+        <h3>Nursery school quality</h3>
+        <div id="StructureFinance" class="inner radio-group" id="innerStruct">
+            <div id="Structure">
+                <input type=radio id=HasNurs1 class="hasNurs" required name="has_nurs" value="proper"><label>proper</label>
+                <input type=radio id=HasNurs2 class="hasNurs" required name="has_nurs" value="less_proper"><label>less_proper</label>
+                <input type=radio id=HasNurs3 class="hasNurs" required name="has_nurs" value="improper"><label>improper</label>
+                <input type=radio id=HasNurs4 class="hasNurs" required name="has_nurs" value="critical"><label>critical</label>
+                <input type=radio id=HasNurs5 class="hasNurs" required name="has_nurs" value="very_crit"><label>very_crit</label>
+            </div>
+        </div>
+    </div>
 
-			<input type=radio id=Children1 required name="Children"><label>1</label>
-			<input type=radio id=Children2 required name="Children"><label>2</label>
-			<input type=radio id=Children3 required name="Children"><label>3</label>
-			<input type=radio id=Children4 required name="Children"><label>more</label>
-		</div>
-		<input type=radio id=Housing1 required name="Housing"><label>convenient</label>  
-		<input type=radio id=Housing2 required name="Housing"><label>less_conv</label>
-		<input type=radio id=Housing3 required name="Housing"><label>critical</label>
+    <!-- form / Family Structure -->
+    <div class="form-section">
+        <h3>Family structure</h3>
+        <div id="SocHealth" class="inner radio-group" id="innerSoc">
+            <input type=radio id=Form1 class="form" required name="form" value="complete"><label>complete</label>
+            <input type=radio id=Form2 class="form" required name="form" value="completed"><label>completed</label>
+            <input type=radio id=form3 class="form" required name="form" value="incomplete"><label>incomplete</label>
+            <input type=radio id=form4 class="form" required name="form" value="foster"><label>foster</label>
+        </div>
+    </div>
 
-		<input type=radio id=Finance1 required name="Finance"><label>convenient</label>
-		<input type=radio id=Finance2 required name="Finance"><label>inconv</label>
-	</div>
-	<div id="SocHealth" class="inner">
-		<input type=radio id=Social required name="Social"><label>non-prob</label>
-		<input type=radio id=Social required name="Social"><label>slightly_prob</label>
-		<input type=radio id=Social required name="Social"><label>problematic</label>
+    <!-- children / Number of Children -->
+    <div class="form-section">
+        <h3>Number of children</h3>
+        <div>
+            <input type=radio id=Children1 class="children" required name="children" value="1"><label>1</label>
+            <input type=radio id=Children2 class="children" required name="children" value="2"><label>2</label>
+            <input type=radio id=Children3 class="children" required name="children" value="3"><label>3</label>
+            <input type=radio id=Children4 class="children" required name="children" value="more"><label>more</label>
+        </div>
+    </div>
 
-		<input type=radio id=Health required name="Health"><label>recommended</label>
-		<input type=radio id=Health required name="Health"><label>priority</label>
-		<input type=radio id=Health required name="Health"><label>not_recom</label>
-	</div>
+    <!-- housing / Housing Situation -->
+    <div class="form-section">
+        <h3>Housing situation</h3>
+        <div>
+            <input type=radio id=Housing1 class="Housing" required name="housing" value="convenient"><label>convenient</label>
+            <input type=radio id=Housing2 class="Housing" required name="housing" value="less_conv"><label>less_conv</label>
+            <input type=radio id=Housing3 class="Housing" required name="housing" value="critical"><label>critical</label>
+        </div>
+    </div>
+
+    <!-- finance / Family Finances -->
+    <div class="form-section">
+        <h3>Family finances</h3>
+        <div>
+            <input type=radio id=Finance1 class="finance" required name="finance" value="convenient"><label>convenient</label>
+            <input type=radio id=Finance2 class="finance" required name="finance" value="inconv"><label>inconv</label>
+        </div>
+    </div>
+
+    <!-- social / Social Problems -->
+    <div class="form-section">
+        <h3>Social problems</h3>
+        <div>
+            <input type=radio id=Social required name="social" value="non-prob"><label>non-prob</label>
+            <input type=radio id=Social required name="social" value="slightly_prob"><label>slightly_prob</label>
+            <input type=radio id=Social required name="social" value="problematic"><label>problematic</label>
+        </div>
+    </div>
+
+    <!-- health / Health Status -->
+    <div class="form-section">
+        <h3>Health status</h3>
+        <div>
+            <input type=radio id=Health required name="health" value="recommended"><label>recommended</label>
+            <input type=radio id=Health required name="health" value="priority"><label>priority</label>
+            <input type=radio id=Health required name="health" value="not_recom"><label>not_recom</label>
+        </div>
+    </div>
+
+    <button type="submit">Predict Recommendation</button>
+</form>
+<div id="result" class="inner radio-group"></div>
 </div>
+
+<script src="script.js"></script>
 </body>
 </html>
-
