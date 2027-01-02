@@ -32,15 +32,27 @@ This table show us 3 subproblems and 3 subproblems part apart cumulatively 8 fea
 
 As you may understand ..name_of_feature and ...name_of_feature are features
 
-## Tools and library used
+## Tools and library used 
 
 - Python 3.12.10 
-- 
+- uvicorn
+- fastapi
+- xgboost
 
-## How to setup and run
+## How tosetup and run
+
+git clone https://ErenEroglu61/nursery-mlops
+
+python3 main.py 
+go 0.0.0.0:8000
+fill the form and predict
 
 ## Strugle I have been pass through
+I can not able to do website even thought well-structed html i suck at css but js a little th machine learning part was easy maybe a liite confused about saving model
 
 ## What I Learned
+Give frontend to AI
 
 ## Forward?
+Not planning on to continue this repo but probably some MLOps stuff i will
+
