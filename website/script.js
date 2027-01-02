@@ -52,9 +52,19 @@ const CLASS_NAMES = ['not_recom', 'recommend', 'very_recom', 'priority', 'spec_p
 // Simple XGBoost-like prediction using the encoding
 // In a full implementation, this would use the actual XGBoost model
 function predict(selections) {
-    // Encode selections using ordinal mappings
+    // Default values for dropout mode (matching FastAPI defaults)
+    const DEFAULT_VALUES = {
+        children: "1",
+        housing: "convenient",
+        finance: "convenient",
+        social: "nonprob",
+        health: "recommended"
+    };
+
+    // Encode selections using ordinal mappings, filling missing with defaults
     const encoded = [];
-    for (const [feature, value] of Object.entries(selections)) {
+    for (const feature of ["parents", "has_nurs", "form", "children", "housing", "finance", "social", "health"]) {
+        const value = selections[feature] || DEFAULT_VALUES[feature];
         if (ORDINAL_MAPPINGS[feature] && ORDINAL_MAPPINGS[feature][value] !== undefined) {
             encoded.push(ORDINAL_MAPPINGS[feature][value]);
         } else {
@@ -62,9 +72,13 @@ function predict(selections) {
         }
     }
 
-    // If we don't have all 8 features, return null
+    // If we don't have all 8 features, use defaults for missing ones
+    // (already handled by defaults above, but keep as safety check)
     if (encoded.length < 8) {
-        return null;
+        // Fill remaining with defaults encoded as 0
+        while (encoded.length < 8) {
+            encoded.push(0);
+        }
     }
 
     // Simple rule-based prediction as a placeholder
@@ -76,7 +90,7 @@ function predict(selections) {
 
     // Simple heuristic based on the encoded values
     // This is a placeholder - real prediction uses the XGBoost model
-    const predictedClassIndex = Math.floor((score % 5 + 5) % 5);
+    const predictedClassIndex = Math.floor((score % 4 + 4) % 4);
     return CLASS_NAMES[predictedClassIndex];
 }
 
@@ -96,12 +110,13 @@ async function saveAndPredict(selections, resultDiv) {
 
     // Make prediction
     const prediction = predict(selections);
-    if (prediction) {
-        if (resultDiv) {
+    // Show result area
+    if (resultDiv) {
+        resultDiv.classList.add('show');
+        resultDiv.innerHTML = '';
+        if (prediction) {
             resultDiv.innerHTML += '<h3>Prediction:</h3>' + '<p><strong class="prediction">' + prediction + '</strong></p>';
-        }
-    } else {
-        if (resultDiv) {
+        } else {
             resultDiv.innerHTML += '<h3>Prediction:</h3>' + '<p>Please select all radio buttons first.</p>';
         }
     }
